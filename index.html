@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>אורי בסון | Technical AI Project Manager</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #0f172a;
+      --accent: #6366f1;
+      --accent2: #8b5cf6;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --card: #1e293b;
+      --card2: #0f172a;
+      --border: #334155;
+      --glow: rgba(99, 102, 241, 0.15);
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--primary);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.2) 0%, transparent 70%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236366f1' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+
+    .avatar {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 0 40px rgba(99,102,241,0.4);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title {
+      font-size: 1.25rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      justify-content: center; margin-bottom: 2rem;
+    }
+
+    .badge {
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      transition: all 0.3s;
+    }
+    .badge:hover { border-color: var(--accent); color: var(--accent); }
+
+    .contact-links {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.75rem;
+      border-radius: 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      box-shadow: 0 4px 15px rgba(99,102,241,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(99,102,241,0.5); }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: var(--card);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* SECTIONS */
+    section { padding: 3rem 2rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .section-line {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      margin: 0 auto 3rem;
+      border-radius: 2px;
+    }
+
+    /* ABOUT */
+    .about { background: var(--card2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+
+    .about-text { font-size: 1.05rem; line-height: 1.9; color: var(--text-muted); }
+    .about-text strong { color: var(--text); }
+
+    .stats-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .stat-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 10px 30px var(--glow); }
+
+    .stat-num {
+      font-size: 2.5rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    /* EXPERIENCE */
+    .timeline { position: relative; padding-right: 2rem; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.5rem;
+      padding-right: 2rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      right: -0.5rem; top: 0.5rem;
+      width: 1rem; height: 1rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(99,102,241,0.5);
+    }
+
+    .timeline-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      transition: all 0.3s;
+    }
+    .timeline-card:hover { border-color: var(--accent); box-shadow: 0 10px 30px var(--glow); }
+
+    .timeline-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    .timeline-role { font-size: 1.15rem; font-weight: 700; }
+    .timeline-company { color: var(--accent); font-size: 0.95rem; font-weight: 600; }
+    .timeline-date {
+      font-size: 0.8rem; color: var(--text-muted);
+      background: var(--card2); padding: 0.25rem 0.75rem;
+      border-radius: 999px; border: 1px solid var(--border);
+    }
+
+    .timeline-desc {
+      list-style: none; margin-top: 1rem;
+    }
+    .timeline-desc li {
+      padding: 0.35rem 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      display: flex; align-items: flex-start; gap: 0.5rem;
+    }
+    .timeline-desc li::before { content: '▸'; color: var(--accent); flex-shrink: 0; margin-top: 0.1rem; }
+
+    /* SKILLS */
+    .skills-bg { background: var(--card2); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      transition: all 0.3s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 10px 30px var(--glow); }
+
+    .skill-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .skill-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 15px 40px var(--glow); }
+
+    .project-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .project-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .project-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .project-tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(99,102,241,0.15);
+      color: var(--accent);
+      border: 1px solid rgba(99,102,241,0.3);
+    }
+
+    /* CONTACT */
+    .contact-bg { background: var(--card2); }
+
+    .contact-card {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .contact-links-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 480px) { .contact-links-grid { grid-template-columns: 1fr; } }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 1rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+    .contact-item:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .contact-item-icon { font-size: 1.25rem; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content { animation: fadeUp 0.8s ease; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="avatar">👨‍💻</div>
+    <h1>אורי בסון</h1>
+    <div class="hero-title">Technical AI Project Manager</div>
+    <p class="hero-desc">
+      מוביל פרויקטי AI מקצה לקצה — מהגדרת דרישות עסקיות וטכניות ועד לפרודקשן.
+      מתמחה בבניית סוכני AI, אוטומציות, ואינטגרציות עם מערכות ארגוניות.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">🤖 AI Agent Design</span>
+      <span class="badge">🐍 Python</span>
+      <span class="badge">⚡ PowerShell</span>
+      <span class="badge">🔌 REST API</span>
+      <span class="badge">🏗️ Active Directory</span>
+      <span class="badge">☁️ Exchange Server</span>
+    </div>
+    <div class="contact-links">
+      <a href="tel:053-4281121" class="btn btn-primary">📞 053-4281121</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="container">
+    <div class="section-title">על עצמי</div>
+    <div class="section-line"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          אני <strong>Technical AI Project Manager</strong> עם ניסיון מעשי בהובלת פרויקטי AI ארגוניים.
+          עובד בחברת <strong>ליברה ביטוח</strong> שם אני אחראי על תכנון, בנייה וניהול
+          אינטגרציות בין מערכות AI למערכות ארגוניות פנימיות.
+        </p>
+        <br>
+        <p>
+          השילוב הייחודי שלי: <strong>עומק טכני</strong> (Python, PowerShell, API, שרתים)
+          לצד <strong>הבנה עסקית</strong> מניסיון בניהול שירות לקוחות ופעילות מבצעית —
+          מאפשר לי לגשר בין עולמות.
+        </p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">שנות ניסיון בתחום הטכנולוגי</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">AI</div>
+          <div class="stat-label">פרויקטים מ-A ל-Z</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">צוותים בשיתוף פעולה</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">🚀</div>
+          <div class="stat-label">Production deployments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section>
+  <div class="container">
+    <div class="section-title">ניסיון תעסוקתי</div>
+    <div class="section-line"></div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role">Technical AI Project Manager</div>
+              <div class="timeline-company">ליברה ביטוח</div>
+            </div>
+            <div class="timeline-date">2024 – 2026</div>
+          </div>
+          <ul class="timeline-desc">
+            <li>הובלת פרויקטי AI מקצה לקצה: ניתוח עסקי וטכני, עיצוב פתרונות, ניהול משימות, בדיקות והשקה לפרודקשן</li>
+            <li>תכנון, בנייה וניהול אינטגרציות בין מערכות AI ומערכות ארגוניות (שרתים, מערכות תפעוליות, APIs)</li>
+            <li>פיתוח אוטומציות פנימיות ב-Python וב-PowerShell</li>
+            <li>עבודה עם שרתים, Active Directory, Exchange, הרשאות ו-GPOs</li>
+            <li>שיתוף פעולה יומיומי עם צוותי פיתוח, רשת, סייבר ו-SOC</li>
+            <li>שימוש ב-Postman לבדיקות API, ולידציית לוגיקה ו-QA לפני עלייה לאוויר</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role">ראש משמרת — מוקד תביעות</div>
+              <div class="timeline-company">ליברה ביטוח</div>
+            </div>
+            <div class="timeline-date">2023 – 2024</div>
+          </div>
+          <ul class="timeline-desc">
+            <li>ניהול פעילות מוקד שיחות והבטחת המשכיות תפעולית</li>
+            <li>הדרכה מקצועית ותמיכה לנציגים ולקוחות</li>
+            <li>שמירה על סטנדרטים גבוהים של שירות ואופטימיזציה של תהליכים</li>
+            <li>טיפול בפניות מורכבות ושיפור שביעות רצון לקוחות</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role">מנהל רשת — שירות צבאי</div>
+              <div class="timeline-company">צבא הגנה לישראל</div>
+            </div>
+            <div class="timeline-date">2023</div>
+          </div>
+          <ul class="timeline-desc">
+            <li>ניהול Active Directory, יצירת משתמשים וניהול הרשאות</li>
+            <li>התקנה ותצורה של racks תקשורת Cisco וציוד רשת</li>
+            <li>הקמה ותצורה של חדרי ישיבות מנהלים</li>
+            <li>פריסה ותחזוקה של מערכות טלפוניה</li>
+            <li>התקנה ותמיכה בתחנות עבודה, סורקים ומדפסות</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-bg">
+  <div class="container">
+    <div class="section-title">כישורים</div>
+    <div class="section-line"></div>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-title">AI & Automation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AI Agent Design</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">Claude / GPT</span>
+          <span class="skill-tag">AI Workflow Automation</span>
+          <span class="skill-tag">Transcript Analysis</span>
+          <span class="skill-tag">QA Systems</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🔌</div>
+        <div class="skill-title">Systems Integration & API</div>
+        <div class="skill-tags">
+          <span class="skill-tag">REST API Integration</span>
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">Python Scripting</span>
+          <span class="skill-tag">PowerShell</span>
+          <span class="skill-tag">System Integration</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🏗️</div>
+        <div class="skill-title">IT Operations</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Active Directory</span>
+          <span class="skill-tag">Exchange Server</span>
+          <span class="skill-tag">GPOs</span>
+          <span class="skill-tag">Workstation Deployment</span>
+          <span class="skill-tag">Telephony Systems</span>
+          <span class="skill-tag">Cisco Networking</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">📋</div>
+        <div class="skill-title">Project Management</div>
+        <div class="skill-tags">
+          <span class="skill-tag">End-to-End PM</span>
+          <span class="skill-tag">Business Analysis</span>
+          <span class="skill-tag">Technical Requirements</span>
+          <span class="skill-tag">Cross-Team Collaboration</span>
+          <span class="skill-tag">QA & Pre-Production</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section>
+  <div class="container">
+    <div class="section-title">פרויקטים נבחרים</div>
+    <div class="section-line"></div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-icon">🤖</div>
+        <div class="project-title">AI Agents — ליברה ביטוח</div>
+        <div class="project-desc">תכנון ופריסת סוכני AI לאוטומציה של תהליכים ביטוחיים. אינטגרציה עם מערכות פנימיות ו-APIs תפעוליים.</div>
+        <div class="project-tags">
+          <span class="project-tag">Claude AI</span>
+          <span class="project-tag">Python</span>
+          <span class="project-tag">REST API</span>
+          <span class="project-tag">Production</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">⚙️</div>
+        <div class="project-title">אוטומציה ארגונית</div>
+        <div class="project-desc">פיתוח סקריפטים ל-onboarding אוטומטי, ניהול AD, Exchange ומערכות טלפוניה. חיסכון של שעות עבודה יומיות.</div>
+        <div class="project-tags">
+          <span class="project-tag">PowerShell</span>
+          <span class="project-tag">Active Directory</span>
+          <span class="project-tag">Exchange</span>
+          <span class="project-tag">Automation</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">📊</div>
+        <div class="project-title">QA & Transcript Analysis</div>
+        <div class="project-desc">מערכת ניתוח שיחות אוטומטית לבקרת איכות בשירות לקוחות. זיהוי דפוסים ושיפור תהליכים.</div>
+        <div class="project-tags">
+          <span class="project-tag">AI Analysis</span>
+          <span class="project-tag">QA Systems</span>
+          <span class="project-tag">Automation</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🔗</div>
+        <div class="project-title">System Integrations</div>
+        <div class="project-desc">בניית אינטגרציות בין מערכות AI לפלטפורמות תפעוליות. בדיקות API מקיפות עם Postman לפני כל עלייה לאוויר.</div>
+        <div class="project-tags">
+          <span class="project-tag">Postman</span>
+          <span class="project-tag">API Testing</span>
+          <span class="project-tag">Integration</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-bg">
+  <div class="container">
+    <div class="section-title">צור קשר</div>
+    <div class="section-line"></div>
+    <div class="contact-card">
+      <div style="font-size:3rem;margin-bottom:1rem;">👋</div>
+      <h3 style="font-size:1.5rem;margin-bottom:0.5rem;">בואו נדבר</h3>
+      <p style="color:var(--text-muted);margin-bottom:0.5rem;">פתוח להזדמנויות, שיתופי פעולה ושיחות מעניינות</p>
+      <div class="contact-links-grid">
+        <a href="tel:053-4281121" class="contact-item">
+          <span class="contact-item-icon">📞</span>
+          <span>053-4281121</span>
+        </a>
+        <a href="mailto:oribasson25@gmail.com" class="contact-item">
+          <span class="contact-item-icon">📧</span>
+          <span>oribasson25@gmail.com</span>
+        </a>
+        <a href="https://wa.me/972534281121" class="contact-item">
+          <span class="contact-item-icon">💬</span>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 אורי בסון · Technical AI Project Manager · עשוי עם ❤️ וקוד</p>
+</footer>
+
+</body>
+</html>
